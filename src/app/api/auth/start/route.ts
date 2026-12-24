@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getRequestToken } from '@/lib/oauth1'
 import { getDb } from '@/lib/db'
+import { getPublicOrigin } from '@/lib/origin'
 
 export async function GET(request: NextRequest) {
   try {
-    const origin = new URL(request.url).origin
+    const origin = getPublicOrigin(request)
     const callbackUrl = `${origin}/api/auth/callback`
     const requestToken = await getRequestToken(
       process.env.FATSECRET_CLIENT_ID!,

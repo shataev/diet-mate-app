@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAccessToken } from '@/lib/oauth1'
 import { getDb } from '@/lib/db'
+import { getPublicOrigin } from '@/lib/origin'
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
@@ -34,7 +35,7 @@ export async function GET(request: NextRequest) {
       WHERE id = 1
     `).run(accessToken.token, accessToken.tokenSecret)
 
-    return NextResponse.redirect(new URL('/', request.url))
+    return NextResponse.redirect(new URL('/', getPublicOrigin(request)))
   } catch (e) {
     return NextResponse.json({ error: String(e) }, { status: 500 })
   }
